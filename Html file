@@ -1,0 +1,189 @@
+
+import { useState } from "react";
+
+const subjects = [
+  {
+    code: "ENG01",
+    name: "English",
+    color: "#1a3a5c",
+    accent: "#4fc3f7",
+    emoji: "📘",
+    overview: "Focuses on advanced English communication, comprehension, writing, and literary appreciation essential for professional commerce environments.",
+    units: [
+      {
+        title: "Unit 1: Reading & Comprehension",
+        topics: [
+          {
+            name: "Unseen Passages – Factual & Literary",
+            summary: "An unseen passage is a piece of writing that you read for the first time in the exam. Factual passages present real-world information (news, reports, articles), while literary passages are from stories, novels, or essays. You need to read carefully, understand the main idea (central theme), identify supporting details, and answer questions based only on what is written — not your personal opinion. Always underline key sentences as you read."
+          },
+          {
+            name: "Inference-based Questions",
+            summary: "Inference means understanding what the author implies but does not directly state. For example, if a passage says 'The streets were empty and the shops had downed shutters', you can infer it was a holiday or emergency — even if not stated. To answer inference questions: (1) Read the context, (2) Ask 'what does this suggest?', (3) Choose the most logical conclusion supported by the text."
+          },
+          {
+            name: "Summary Writing",
+            summary: "Summary writing means condensing a long passage into 1/3rd of its original length using your own words. Steps: (1) Read the passage twice, (2) Identify main points — ignore examples and repetition, (3) Write in simple, connected sentences in third person past tense, (4) Do not add your opinion. A good summary is complete, concise, and coherent."
+          },
+          {
+            name: "Note-making Techniques",
+            summary: "Note-making is an organized method of recording key information from a passage using abbreviations, headings, and sub-headings. Format: Title → Main Heading → Sub-points → Sub-sub-points. Use standard abbreviations (e.g., govt., approx., w.r.t.). Notes should capture ALL major points in a logical hierarchy. A key (abbreviation list) must be given at the end. Marks are awarded for format + content."
+          }
+        ],
+        tip: "Practice 1 unseen passage daily. Focus on the 'why' behind the author's statements."
+      },
+      {
+        title: "Unit 2: Writing Skills",
+        topics: [
+          {
+            name: "Formal Letters",
+            summary: "Formal letters follow a strict structure: Sender's Address → Date → Receiver's Address → Subject → Salutation (Dear Sir/Madam) → Body (3 paragraphs: Introduction, Main matter, Conclusion/request) → Complimentary Close (Yours faithfully) → Signature. Types include: Complaint Letter (polite but firm, state problem + desired action), Inquiry Letter (ask for specific information), Job Application Letter (highlight skills and request interview). Never use casual language or contractions."
+          },
+          {
+            name: "Report Writing",
+            summary: "A report presents facts about an event, investigation, or incident in a structured format. Structure: Title → To/From/Date → Introduction → Findings/Observations (with sub-headings) → Conclusion → Recommendations → Signature. Reports are always written in third person past tense. Example: 'It was observed that...' not 'I saw that...' Newspaper reports follow 5W+1H format (Who, What, When, Where, Why, How)."
+          },
+          {
+            name: "Précis Writing",
+            summary: "A précis (pray-see) is a condensed version of a passage retaining the logical sequence and essential meaning, written in exactly 1/3rd the word count. Rules: (1) Read passage 3 times, (2) Note main ideas in sequence, (3) Write in indirect speech, past tense, third person, (4) Give a suitable title, (5) State word count at the end. Never include examples, quotations, or the writer's name. The précis must flow naturally as a complete piece."
+          },
+          {
+            name: "Essay Writing",
+            summary: "An essay is a structured piece of writing on a topic. Types: Descriptive (describe a person/place), Narrative (tell a story), Argumentative (take a position and defend it), Expository (explain a concept). Structure: Introduction (define topic + thesis) → Body (3-4 paragraphs with one point each + evidence) → Conclusion (summarize + give a forward-looking statement). Use topic sentences at the start of each paragraph. Essays carry 10-15 marks — invest time here."
+          }
+        ],
+        tip: "Learn the exact format of each type. Format carries 30–40% marks in writing questions."
+      },
+      {
+        title: "Unit 3: Grammar & Vocabulary",
+        topics: [
+          {
+            name: "Tenses & Voice",
+            summary: "There are 12 tenses in English: 4 forms × 3 time periods (Present, Past, Future). Each tense has Simple, Continuous, Perfect, and Perfect Continuous forms. Active voice: subject performs the action (e.g., 'Ram writes a letter'). Passive voice: subject receives the action (e.g., 'A letter is written by Ram'). Passive formation: Object + is/am/are/was/were + V3 + by + Subject. Modal verbs in passive: Object + modal + be + V3 (e.g., 'It should be done')."
+          },
+          {
+            name: "Direct & Indirect Speech",
+            summary: "Direct Speech: The exact words of the speaker in quotes — Ram said, 'I am going to market.' Indirect (Reported) Speech: We report what was said without quotes — Ram said that he was going to market. Key changes when converting: (1) Reporting verb changes (say→say/tell), (2) Pronouns change (I→he), (3) Tense shifts back (am→was, will→would, can→could), (4) Time expressions change (today→that day, tomorrow→next day, yesterday→the previous day). Questions in indirect speech use if/whether."
+          },
+          {
+            name: "Idioms & Phrases",
+            summary: "Idioms are expressions whose meaning cannot be understood from individual words. Important idioms for commerce students: 'Turn over a new leaf' (make a fresh start), 'Burn the midnight oil' (work late), 'Hit the nail on the head' (be exactly right), 'Bite the bullet' (endure a painful situation), 'Cut corners' (do something the easy/cheap way), 'Back to square one' (start again), 'Beat around the bush' (avoid the main topic), 'Cost an arm and a leg' (very expensive). Learn 5 new idioms every day with their meanings and example sentences."
+          },
+          {
+            name: "One-word Substitution",
+            summary: "One-word substitutions replace a phrase with a single word. Important examples: Autobiography (life story written by oneself), Philanthropy (love of mankind, charitable giving), Omniscient (one who knows everything), Omnipotent (all-powerful), Ambidextrous (able to use both hands equally), Infallible (one who never makes a mistake), Gregarious (one who loves company), Somnambulism (the habit of walking in sleep), Nostalgia (longing for the past), Verbose (using more words than necessary). Keep a dedicated notebook of these."
+          }
+        ],
+        tip: "Revise all 12 tenses with 3 examples each. Keep a vocabulary notebook."
+      },
+      {
+        title: "Unit 4: Literary Appreciation",
+        topics: [
+          {
+            name: "Prose Passages & Poems",
+            summary: "Literary appreciation means analyzing a text beyond its surface meaning. For prose: identify the theme (central message), tone (author's attitude — humorous, serious, critical), mood (reader's feeling), and style (formal, informal, descriptive). For poetry: understand the literal meaning first, then the deeper meaning. Identify the speaker of the poem. Note the setting and situation. Always read prescribed texts at least 3 times."
+          },
+          {
+            name: "Character Analysis",
+            summary: "Character analysis means studying a character's traits, motivations, relationships, and development. Method: (1) List adjectives describing the character (brave, selfish, naive), (2) Find textual evidence for each trait, (3) Analyze how the character changes from beginning to end (character arc), (4) Discuss their role in the story's theme. Good answer structure: Introduce character → Traits with evidence → Relationship with other characters → Significance to the story's message."
+          },
+          {
+            name: "Theme & Symbolism",
+            summary: "The theme is the central message or universal truth the author communicates — e.g., 'power corrupts', 'love conquers all', 'injustice leads to suffering'. A symbol is an object, person, or event that represents something beyond its literal meaning — e.g., a dove symbolizes peace, a storm symbolizes conflict. To find themes: ask 'What lesson does this story teach?' To identify symbols: look for objects/images that are repeatedly mentioned or given unusual importance."
+          },
+          {
+            name: "Figures of Speech",
+            summary: "Figures of speech add beauty and depth to language. Key ones: Simile (comparison using 'like/as' — 'brave as a lion'), Metaphor (direct comparison — 'Life is a journey'), Personification (giving human qualities to non-human things — 'The wind whispered'), Alliteration (repetition of initial consonant sounds — 'Peter Piper picked'), Hyperbole (deliberate exaggeration — 'I've told you a million times'), Irony (saying the opposite of what you mean), Oxymoron (contradictory terms together — 'living death'), Onomatopoeia (words that sound like their meaning — 'buzz', 'hiss')."
+          }
+        ],
+        tip: "Focus on prescribed texts. Write short character sketches as practice."
+      }
+    ],
+    importantTopics: ["Letter writing formats", "Précis writing steps", "Idioms for B.Com context"],
+    books: ["Wren & Martin – High School English Grammar", "DBRAU prescribed English textbook"],
+    strategy: "20 minutes daily practice beats 3-hour cramming. Focus on format-heavy questions."
+  },
+  {
+    code: "BCOM014",
+    name: "GST & Custom Duty",
+    color: "#1b3a1b",
+    accent: "#69f0ae",
+    emoji: "🧾",
+    overview: "Covers the complete framework of Goods & Services Tax (GST) and Customs Duty applicable in India — critical for accounting practice.",
+    units: [
+      {
+        title: "Unit 1: Introduction to GST",
+        topics: [
+          {
+            name: "History of Indirect Taxation in India",
+            summary: "Before GST, India had a complex multi-layered indirect tax system: Central Excise Duty (on manufacturing), Service Tax (on services), VAT (on sale of goods at state level), CST (on inter-state sales), Octroi, Entry Tax, and many others. This caused the 'cascading effect' — tax on tax — making goods expensive. The idea of GST was first proposed by the Vijay Kelkar Committee (2003). After years of debate, it was finally implemented on 1st July 2017, replacing around 17 central and state taxes."
+          },
+          {
+            name: "Constitutional Amendment for GST",
+            summary: "The 101st Constitutional Amendment Act, 2016 introduced GST in India. It inserted Article 246A which gives both Parliament and State Legislatures the power to make laws on GST. Article 269A deals with the levy of IGST on inter-state supply. Article 279A provided for the establishment of the GST Council. Prior to this amendment, indirect taxes were divided — Centre had power over manufacturing, states had power over sales. GST unified this under a concurrent power structure."
+          },
+          {
+            name: "GST Council – Composition & Functions",
+            summary: "The GST Council is a joint forum of Centre and States established under Article 279A. Composition: Union Finance Minister (Chairperson), Union Minister of State for Finance, Finance Ministers of all State Governments. Decisions are made by a 3/4th majority — Centre's vote has 1/3rd weightage, all states together have 2/3rd weightage. Functions: Recommend GST rates, tax exemptions, threshold limits, dispute resolution, and the model GST laws. The Council meets regularly to decide tax rates on various goods and services."
+          },
+          {
+            name: "Dual GST Structure (CGST, SGST, IGST, UTGST)",
+            summary: "India follows a Dual GST model where both Centre and State levy taxes simultaneously. CGST (Central GST): Levied by the Central Government on intra-state supply of goods/services. Goes to Centre. SGST (State GST): Levied by the State Government on intra-state supply. Goes to State. IGST (Integrated GST): Levied by Centre on inter-state supply of goods/services and imports. Revenue is shared between Centre and State. UTGST (Union Territory GST): Applied in UTs without a legislature (like Chandigarh, Dadra & Nagar Haveli) instead of SGST. Example: If a trader in MP sells goods to a buyer in MP — CGST + SGST applies. If sold to a buyer in Maharashtra — IGST applies."
+          },
+          {
+            name: "Threshold Limits for Registration",
+            summary: "GST registration is mandatory once turnover crosses the threshold limit. For supply of goods: ₹40 lakhs (₹20 lakhs for special category states like Northeast states, Uttarakhand, Himachal Pradesh). For supply of services: ₹20 lakhs (₹10 lakhs for special category states). Certain persons must register regardless of turnover: inter-state suppliers, e-commerce operators, persons liable for reverse charge, casual taxable persons. Voluntary registration is also allowed below the threshold. Registration must be obtained within 30 days of becoming liable."
+          }
+        ],
+        tip: "GST came into effect on 1st July 2017. Remember this date and the 101st Amendment Act."
+      },
+      {
+        title: "Unit 2: Taxable Supply & Exemptions",
+        topics: [
+          {
+            name: "Meaning of Supply – Composite & Mixed Supply",
+            summary: "Supply is the taxable event under GST. It includes all forms of supply of goods or services for consideration — sale, transfer, barter, exchange, license, rental, lease, disposal. Composite Supply: Two or more taxable supplies that are naturally bundled and supplied together, where one is the principal supply. Example: Booking a flight ticket with food — principal supply is transportation, so its GST rate applies. Mixed Supply: Two or more individual supplies combined for a single price, but not naturally bundled. Example: A Diwali gift hamper with sweets, dry fruits, and a show piece. Tax rate applied = the supply with the HIGHEST rate."
+          },
+          {
+            name: "Exempt Supplies & Zero-Rated Supply",
+            summary: "Exempt supplies are supplies on which GST is not levied — the supplier cannot claim ITC on inputs used for making exempt supplies. Examples: Fresh fruits, vegetables, milk, education services (school fees), healthcare by hospitals, services by RBI. Zero-Rated Supply: Supply on which the GST rate is 0% but the supplier CAN claim ITC (refund). Zero-rated applies to: Exports of goods/services, Supply to Special Economic Zones (SEZ). This is a major benefit for exporters — they pay no GST and still get a refund of all input taxes paid."
+          },
+          {
+            name: "Time of Supply Rules",
+            summary: "Time of Supply determines WHEN GST becomes payable. For goods: Earlier of (1) Date of issue of invoice, (2) Last date by which invoice should be issued, (3) Date of receipt of payment. For services: Earlier of (1) Date of invoice (if invoice issued within 30 days of service), (2) Date of completion of service, (3) Date of receipt of advance payment. Under Reverse Charge Mechanism (RCM): For goods — earliest of date of receipt or payment or invoice date. For services — earliest of date of payment or 60 days from supplier's invoice. Time of supply determines which month's GST return the transaction belongs to."
+          },
+          {
+            name: "Place of Supply Rules",
+            summary: "Place of Supply determines whether a transaction is intra-state (CGST+SGST) or inter-state (IGST). For goods — generally the location where the goods are delivered. For services — depends on the nature of service: Location-based services (immovable property) → place where property is located. Performance-based services → place where performed. Banking services → location of the account. Telecom services → location where services are received. Import of services → location of recipient in India. If supplier and recipient are in the same state → CGST + SGST. Different states → IGST."
+          }
+        ],
+        tip: "Composite vs Mixed supply is a very common exam question. Remember: Composite = principal supply rate; Mixed = highest rate."
+      },
+      {
+        title: "Unit 3: Input Tax Credit (ITC)",
+        topics: [
+          {
+            name: "Eligibility & Conditions for ITC",
+            summary: "Input Tax Credit (ITC) means the tax paid on purchases (inputs) can be used to reduce the tax payable on sales (output). Conditions to claim ITC: (1) You must be a registered GST person, (2) You must have a valid tax invoice, (3) Goods/services must have been received, (4) Supplier must have filed their return and paid tax to government, (5) You must file your own return. ITC is claimed on: Raw materials, Components, Capital goods (over 5 years), Services used for business. ITC cannot be claimed on goods used for personal purposes."
+          },
+          {
+            name: "Blocked Credits under Section 17(5)",
+            summary: "Section 17(5) lists specific goods and services for which ITC is NOT allowed even if used for business. Blocked credits include: Motor vehicles for transportation of persons (capacity ≤ 13 persons) unless used for taxi/school bus/tour operator business, Food, beverages, outdoor catering, beauty treatment, health services, Membership of clubs/fitness centres, Travel benefits (leave travel, home travel), Works contract services for construction of immovable property, Goods/services for personal consumption, Goods lost, stolen, destroyed, written off or given as free samples. This list is very important for exam — memorize all categories."
+          },
+          {
+            name: "ITC Reversal Rules",
+            summary: "ITC must be reversed (given back) in certain situations: (1) If payment is not made to the supplier within 180 days of invoice date — reverse ITC proportionate to unpaid amount, (2) Goods/services partly used for exempt supplies — reverse proportionate ITC, (3) Capital goods used partly for personal/exempt purposes — reverse proportionate amount, (4) ITC claimed on goods later stolen, damaged, or written off must be reversed, (5) If composition scheme is opted — all accumulated ITC must be reversed. Once the payment is made, the reversed ITC can be re-claimed."
+          },
+          {
+            name: "ITC in Case of Exempt & Taxable Supplies",
+            summary: "When a business makes both taxable and exempt supplies from the same inputs, ITC must be apportioned. Formula: ITC on common inputs to be allowed = (Taxable Turnover / Total Turnover) × Total ITC. Example: A company's taxable turnover = ₹60 lakhs, exempt turnover = ₹40 lakhs, total ITC = ₹1 lakh. Allowed ITC = (60/100) × 1,00,000 = ₹60,000. Remaining ₹40,000 must be reversed. This calculation must be done every month and reconciled annually. This is a common numerical in exams."
+          }
+        ],
+        tip: "Section 17(5) blocked credits list must be memorized — it's a guaranteed exam question."
+      },
+      {
+        title: "Unit 4: GST Registration & Returns",
+        topics: [
+          {
+            name: "GST Registration Process",
+            summary: "GST registration is done online at the GST Portal (www.gst.gov.
